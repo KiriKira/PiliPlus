@@ -17,7 +17,7 @@ env:
   # Flutter/AGP caps versionCode at 2100000000; keep the pinned value so the
   # release still installs over v2.1.6.2 (same signer, equal versionCode).
   PILI_VERSION_CODE: "2100000000"
-  PILI_RELEASE_VERSION_NAME: "2.2.2"
+  PILI_RELEASE_VERSION_NAME: "2.2.1.1"
   PILI_SIGNING_SHA256: "6C:E8:0D:24:4E:5B:E2:75:36:9B:46:DF:A6:04:05:A8:91:72:58:F8:FD:91:64:5F:44:FE:31:B1:BD:32:90:04"
 
 jobs:
@@ -153,7 +153,7 @@ jobs:
           tag="v${PILI_RELEASE_VERSION_NAME}"
           apk="PiliPlus_${PILI_RELEASE_VERSION_NAME}_arm64-v8a.apk"
           notes=$(cat <<'EOF'
-          PiliPlus 2.2.2 custom release (based on upstream 2.2.1).
+          PiliPlus 2.2.1.1 custom release (based on upstream 2.2.1).
 
           - Sponsor-block server status accepts both plain-text and JSON numeric
             uptime responses, so rebuilt servers no longer report 错误.
