@@ -107,13 +107,18 @@ abstract final class SponsorBlock {
       _api(SponsorBlockApi.uptimeStatus),
       options: options,
     );
-    if (res.statusCode == 200 &&
-        res.data is String &&
-        Utils.isStringNumeric(res.data)) {
+    if (res.statusCode == 200 && _isUptime(res.data)) {
       return const Success(null);
     }
     return getErrMsg(res);
   }
+
+  /// The endpoint answers with a bare number. The original server sent it as
+  /// plain text, while rebuilt servers return `application/json`, which dio
+  /// decodes into `num` instead of `String`.
+  static bool _isUptime(dynamic data) =>
+      data is num ||
+      (data is String && Utils.isStringNumeric(data.trim()));
 
   static Future<LoadingState<UserInfo>> userInfo(
     List<String> query, {
